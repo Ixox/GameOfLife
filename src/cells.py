@@ -120,10 +120,10 @@ class CellGrid:
             self.cells[i] = [0] * self.grid_size
 
     def randomCells(self) -> None:
-        """Randomly assign 0 or 1 to each cell."""
+        """Randomly assign 0 or 1 to each cell, with a 70% chance of 0 and 30% chance of 1."""
         for i in range(self.grid_size):
             for j in range(self.grid_size):
-                self.cells[i][j] = random.choice([0, 1])
+                self.cells[i][j] = 0 if random.random() < 0.7 else 1
 
     def exportCells(self) -> str:
         """Return a JSON string representation of the cell grid."""
@@ -157,7 +157,7 @@ class CellGrid:
         self.cells = data
 
     # ----------------------------------------------------------------------
-    # game logic
+    # game logic - compute next step
     # ----------------------------------------------------------------------
     def nextPattern(self) -> None:
         """Compute the next generation according to Conway's Game of Life rules."""
