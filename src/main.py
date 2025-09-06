@@ -118,10 +118,12 @@ class Game:
     def _on_button2(self):
         self.grid.importCells(self.jsonCells)
         self.grid.drawCells(self.screen)
+        self.living = False
 
     def _on_button3(self):
         self.grid.clearCells()
         self.grid.drawCells(self.screen)
+        self.living = False
         
     def _on_button4(self):
         self.grid.randomCells()
