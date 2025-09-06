@@ -38,7 +38,7 @@ class Game:
         self.screen = pygame.display.set_mode(window_size, pygame.RESIZABLE)
 
         # Game objects
-        self.grid = CellGrid()          # default GRID_SIZE = 40
+        self.grid = CellGrid(50) 
         self.grid.drawCells(self.screen)
 
         # State flags
@@ -55,8 +55,13 @@ class Game:
         self.button_font = pygame.font.SysFont(None, 16)
         self.button_rects = [
             (pygame.Rect(10, 5, 80, 25), self._on_button1, "Copy"),
-            (pygame.Rect(110, 5, 80, 25), self._on_button2, "Paste"),
-            (pygame.Rect(310, 5, 80, 25), self._on_button3, "Clear"),
+            (pygame.Rect(100, 5, 80, 25), self._on_button2, "Paste"),
+            (pygame.Rect(250, 5, 80, 25), self._on_button3, "Clear"),
+            (pygame.Rect(400, 5, 80, 25), self._on_button4, "Random"),
+            (pygame.Rect(550, 5, 80, 25), self._on_button5, "Live"),
+            (pygame.Rect(700, 5, 30, 25), self._on_button6, "20"),
+            (pygame.Rect(750, 5, 30, 25), self._on_button7, "50"),
+            (pygame.Rect(800, 5, 30, 25), self._on_button8, "100"),
         ]
 
 
@@ -118,7 +123,26 @@ class Game:
         self.grid.clearCells()
         self.grid.drawCells(self.screen)
         
+    def _on_button4(self):
+        self.grid.randomCells()
+        self.grid.drawCells(self.screen)
 
+    def _on_button5(self):
+        self.living = not self.living
+
+    def _resizeGrid(self, size):
+        self.grid = CellGrid(size) 
+        self.grid.drawCells(self.screen)
+        self.living = False
+
+    def _on_button6(self):
+        self._resizeGrid(20)
+
+    def _on_button7(self):
+        self._resizeGrid(50)
+
+    def _on_button8(self):
+        self._resizeGrid(100)
 
     # -----------------------------------------------------------------
     # Draw buttons on screen
@@ -161,11 +185,10 @@ class Game:
             # Drawing or simulation
             if self.drawing:
                 self.grid.fillCell(self.screen, self.painting_value)
-
-            if self.living:
+            elif self.living:
                 self.grid.nextPattern()
                 self.grid.drawCells(self.screen)
-                clock_fps = 6          # slower refresh during simulation
+                clock_fps = 6 # slower refresh during simulation
 
             # Draw buttons after grid
             self._draw_buttons()

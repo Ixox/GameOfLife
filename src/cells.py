@@ -10,8 +10,9 @@ import random
 from typing import Tuple
 
 # Constants
-GRID_SIZE = 50  # number of cells per row/column
-LINE_COLOR = (200, 200, 200)
+GRID_SIZE = 100  # number of cells per row/column
+LINE_COLOR = (60, 60, 60)
+CELL_COLOR = (200, 200, 200)
 BG_COLOR = (0, 0, 0)
 TOP_MARGIN = 35  # pixels of blank space at the top of the grid
 MARGIN = 5  # pixels of blank space around the grid
@@ -60,7 +61,7 @@ class CellGrid:
                     y = TOP_MARGIN + j * self.cellSizeY
                     pygame.draw.rect(
                         screen,
-                        LINE_COLOR,
+                        CELL_COLOR,
                         (x + 1, y + 1, self.cellSizeX - 1, self.cellSizeY - 1),
                     )
 
@@ -81,7 +82,7 @@ class CellGrid:
             sx = MARGIN + ix * self.cellSizeX
             sy = TOP_MARGIN + iy * self.cellSizeY
             self.cells[ix][iy] = value
-            color = BG_COLOR if value == 0 else LINE_COLOR
+            color = BG_COLOR if value == 0 else CELL_COLOR
             pygame.draw.rect(
                 screen,
                 color,
