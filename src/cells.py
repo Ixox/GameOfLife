@@ -8,11 +8,13 @@ import random
 from typing import Tuple
 
 # Constants
-GRID_SIZE = 40  # number of cells per row/column
+GRID_SIZE = 50  # number of cells per row/column
 LINE_COLOR = (200, 200, 200)
 BG_COLOR = (0, 0, 0)
+MARGIN = 5  # pixels of blank space around the grid
 
 random.seed()
+
 
 class CellGrid:
     """Library that takes care of underlying cells and painting on the screen."""
@@ -30,27 +32,29 @@ class CellGrid:
         """Draw the grid lines and filled cells onto the given screen."""
         # Retrieve the width and height from the surface
         width, height = screen.get_size()
-        self.cellSizeX = width / self.grid_size
-        self.cellSizeY = height / self.grid_size
+        inner_width = width - 2 * MARGIN
+        inner_height = height - 2 * MARGIN
+        self.cellSizeX = inner_width / self.grid_size
+        self.cellSizeY = inner_height / self.grid_size
 
         screen.fill(BG_COLOR)
 
         # Draw vertical lines
         for i in range(self.grid_size + 1):
-            x = i * self.cellSizeX
-            pygame.draw.line(screen, LINE_COLOR, (x, 0), (x, height), 1)
+            x = MARGIN + i * self.cellSizeX
+            pygame.draw.line(screen, LINE_COLOR, (x, MARGIN), (x, height - MARGIN), 1)
 
         # Draw horizontal lines
         for j in range(self.grid_size + 1):
-            y = j * self.cellSizeY
-            pygame.draw.line(screen, LINE_COLOR, (0, y), (width, y), 1)
+            y = MARGIN + j * self.cellSizeY
+            pygame.draw.line(screen, LINE_COLOR, (MARGIN, y), (width - MARGIN, y), 1)
 
         # Fill cells
         for i in range(self.grid_size):
             for j in range(self.grid_size):
                 if self.cells[i][j] == 1:
-                    x = i * self.cellSizeX
-                    y = j * self.cellSizeY
+                    x = MARGIN + i * self.cellSizeX
+                    y = MARGIN + j * self.cellSizeY
                     pygame.draw.rect(
                         screen,
                         LINE_COLOR,
@@ -63,22 +67,23 @@ class CellGrid:
     def getMouseCellPos(self, screen: pygame.Surface) -> Tuple[int, int]:
         """Return the (column, row) grid indices under the mouse cursor."""
         x, y = pygame.mouse.get_pos()
-        ix = int(x / self.cellSizeX)
-        iy = int(y / self.cellSizeY)
+        ix = int((x - MARGIN) / self.cellSizeX)
+        iy = int((y - MARGIN) / self.cellSizeY)
         return ix, iy
 
     def fillCell(self, screen: pygame.Surface, value: int) -> None:
         """Set the cell under the mouse to the given value and repaint it."""
         ix, iy = self.getMouseCellPos(screen)
-        sx = ix * self.cellSizeX
-        sy = iy * self.cellSizeY
-        self.cells[ix][iy] = value
-        color = BG_COLOR if value == 0 else LINE_COLOR
-        pygame.draw.rect(
-            screen,
-            color,
-            (sx + 1, sy + 1, self.cellSizeX - 1, self.cellSizeY - 1),
-        )
+        if 0 <= ix < self.grid_size and 0 <= iy < self.grid_size:
+            sx = MARGIN + ix * self.cellSizeX
+            sy = MARGIN + iy * self.cellSizeY
+            self.cells[ix][iy] = value
+            color = BG_COLOR if value == 0 else LINE_COLOR
+            pygame.draw.rect(
+                screen,
+                color,
+                (sx + 1, sy + 1, self.cellSizeX - 1, self.cellSizeY - 1),
+            )
 
     def getCellUnderMouse(self, screen: pygame.Surface) -> int:
         """Return the state (0 or 1) of the cell currently under the mouse."""

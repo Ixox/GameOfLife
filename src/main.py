@@ -29,7 +29,7 @@ from cells import CellGrid
 class Game:
     """Encapsulates the Pygame window, the cell grid, and the event loop."""
 
-    def __init__(self, window_size=(1000, 1000)):
+    def __init__(self, window_size=(1010, 1010)):
         pygame.init()
         pygame.display.set_caption("Simple game of life")
 
