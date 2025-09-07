@@ -15,6 +15,8 @@ Xavier Hosxe - September 2025
 * Lets you **draw** alive/dead cells by dragging the left mouse button.
 * Offers basic controls for clearing, randomising and stepping through the animation.
 
+<img src="images/gameoflife1.png" width="75%" alt="Game of Life Screenshot">
+
 ---
 
 ## Features
